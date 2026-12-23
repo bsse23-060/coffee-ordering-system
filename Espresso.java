@@ -4,8 +4,8 @@ public class Espresso extends Beverage {
 		description = "ESPRESSO";
 	}
   
-	public double cost() {
-		return 2.25;
+	public int costCents() {
+		return 225;
 	}
 }
 

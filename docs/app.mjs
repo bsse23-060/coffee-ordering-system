@@ -1,0 +1,5 @@
+import {order,dollars,additions} from "./order.mjs";
+const base=document.querySelector("#base"), toppings=[];
+function render(){const state=order(base.value,toppings);document.querySelector("#total").value=dollars(state.cents);document.querySelector("#description").textContent=state.description;document.querySelector("#chain").textContent=state.chain;document.querySelector("#items").replaceChildren(...toppings.map(t=>{const li=document.createElement("li");li.textContent=t+" "+dollars(additions[t]);return li;}));document.querySelector("#undo").disabled=!toppings.length;document.querySelector("#clear").disabled=!toppings.length;}
+document.querySelector("#choices").addEventListener("click",e=>{const t=e.target.closest("button")?.dataset.add;if(t && toppings.length<100){toppings.push(t);render();}});
+base.addEventListener("change",render);document.querySelector("#undo").addEventListener("click",()=>{toppings.pop();render();});document.querySelector("#clear").addEventListener("click",()=>{toppings.length=0;render();});render();

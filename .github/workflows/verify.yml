@@ -1,0 +1,20 @@
+name: Coffee verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: javac -d build *.java && java -cp build CoffeeOrderingTest && java -cp build StarbuzzCoffee
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test docs/order.test.mjs

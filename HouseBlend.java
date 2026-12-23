@@ -3,8 +3,8 @@ public class HouseBlend extends Beverage {
 		description = "HOUSE-BLEND COFFEE";
 	}
  
-	public double cost() {
-		return .50;
+	public int costCents() {
+		return 50;
 	}
 }
 

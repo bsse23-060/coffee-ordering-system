@@ -1,5 +1,7 @@
 # Coffee Ordering System - Decorator Pattern
 
+[Open interactive browser demo](https://bsse23-060.github.io/coffee-ordering-system/) (JavaScript visualization of the Java model) · [Source](https://github.com/bsse23-060/coffee-ordering-system)
+
 ## Introduction
 This project implements a Coffee Ordering System using the Decorator Pattern in Java. The system allows dynamic customization of beverages by adding condiments (e.g., Mocha, Whip, Soy, Milk) without modifying the existing code, making it highly flexible and maintainable.
 
@@ -55,3 +57,7 @@ Contributions are welcome! If you find any issues or have feature requests, feel
 
 ## License
 This project is licensed under the MIT License. Feel free to modify and use it for educational or commercial purposes.
+
+## Verification
+
+Java 17+: compile into a scratch directory with `javac -d build *.java`, then run `java -cp build CoffeeOrderingTest` and `java -cp build StarbuzzCoffee`. The browser model has regression tests: `node --test docs/order.test.mjs`. No orders or payments are processed. The Java demonstration uses exact integer cents.

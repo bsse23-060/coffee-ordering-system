@@ -1,13 +1,13 @@
 public class Milk extends CondimentDecorator {
 	public Milk(Beverage beverage) {
-		this.beverage = beverage;
+		super(beverage);
 	}
 
 	public String getDescription() {
 		return beverage.getDescription() + ", +MILK";
 	}
 
-	public double cost() {
-		return .20 + beverage.cost();
+	public int costCents() {
+		return Math.addExact(20, beverage.costCents());
 	}
 }

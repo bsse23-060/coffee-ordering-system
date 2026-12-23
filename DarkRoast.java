@@ -3,8 +3,8 @@ public class DarkRoast extends Beverage {
 		description = "ROASTED DARK COFFEE";
 	}
  
-	public double cost() {
-		return 1.25;
+	public int costCents() {
+		return 125;
 	}
 }
 

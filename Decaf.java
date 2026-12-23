@@ -3,8 +3,8 @@ public class Decaf extends Beverage {
 		description = "Decaf-Coffee";
 	}
  
-	public double cost() {
-		return 1.25;
+	public int costCents() {
+		return 125;
 	}
 }
 
