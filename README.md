@@ -37,9 +37,9 @@ This project implements a Coffee Ordering System using the Decorator Pattern in 
 ## Example Usage
 ### Sample Output
 ```
-ESPRESSO £2.25
-ROASTED DARK COFFEE, +MOCHA, +MOCHA, +WHIP £2.45
-HOUSE-BLEND COFFEE, +SOY, +MOCHA, +WHIP £1.45
+ESPRESSO $2.25
+ROASTED DARK COFFEE, +MOCHA, +MOCHA, +WHIP $2.45
+HOUSE-BLEND COFFEE, +SOY, +MOCHA, +WHIP $1.45
 ```
 
 ## Design Pattern Overview
@@ -67,3 +67,5 @@ Java 17+: compile into a scratch directory with `javac -d build *.java`, then ru
 The browser model rejects missing, invalid or over-limit decorators; the 100-add-on limit is visible and enforced with keyboard recovery through Undo and Clear. The integer-cent calculation and Java model remain independent of payment services.
 
 Optional mobile-browser regression: install Playwright with python -m pip install playwright and python -m playwright install chromium, then run python tests/browser_smoke.py.
+
+A browser quote supports 1–50 identical decorated cups, with individual beverage price and integer-cent group total. Invalid quantities suppress the total and recover when corrected. Quantity is a browser-only convenience around the original Java one-beverage model, not a payment workflow.
