@@ -46,6 +46,18 @@ def run():
             page.locator('#quantity').fill('6')
             expect(page.locator('#unitTotal')).to_have_text('$1.45 per cup')
             expect(page.locator('#total')).to_have_text('$8.70')
+            # Removing a middle decorator preserves the wrapping order and group total.
+            page.get_by_role('button', name='Remove Mocha at position 2').click()
+            expect(page.locator('#total')).to_have_text('$5.70')
+            expect(page.locator('#chain')).to_have_text('new Soy(new Milk(new HouseBlend()))')
+            expect(page.get_by_role('button', name='Remove Soy at position 2')).to_be_focused()
+            page.get_by_role('button', name='Remove Soy at position 2').click()
+            expect(page.get_by_role('button', name='Remove Milk at position 1')).to_be_focused()
+            page.get_by_role('button', name='Remove Milk at position 1').click()
+            expect(page.locator('#total')).to_have_text('$3.00')
+            expect(page.locator('[data-add="Milk"]')).to_be_focused()
+            for topping in ('Milk','Mocha','Soy'):
+                page.locator(f'[data-add="{topping}"]').click()
             page.locator('#quantity').fill('0')
             expect(page.locator('#quantityError')).to_contain_text('whole number')
             expect(page.locator('#total')).to_have_text('—')
