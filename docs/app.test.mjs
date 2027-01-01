@@ -16,7 +16,7 @@ test('remove any decorator preserves chain, group quote, and keyboard focus',asy
   closest(){return this.tag==='button'?this:null;}
   focus(){doc.activeElement=this;}
  }
- for(const id of ['base','quantity','choices','unitTotal','total','quantityError','description','chain','items','count','undo','clear'])elements['#'+id]=new El();
+ for(const id of ['base','quantity','choices','unitTotal','total','quantityError','description','baseCost','chain','items','count','undo','clear'])elements['#'+id]=new El();
  const choices=['Milk','Mocha','Soy','Whip'].map(add=>{const e=new El('button');e.dataset.add=add;return e;});
  elements['#base'].value='HouseBlend';elements['#quantity'].valueAsNumber=6;
  globalThis.document=doc;
@@ -26,8 +26,11 @@ test('remove any decorator preserves chain, group quote, and keyboard focus',asy
   const items=elements['#items'];
   const remove=i=>items.handlers.click({target:items.children[i].children[0]});
   assert.equal(elements['#total'].value,'$8.70');
+  assert.equal(elements['#baseCost'].textContent,'HouseBlend starts at $0.50 per cup');
+  assert.equal(items.children[2].textContent,'Soy +$0.25 · subtotal $1.45 ');
   remove(1);
   assert.equal(elements['#total'].value,'$5.70');
+  assert.equal(items.children[1].textContent,'Soy +$0.25 · subtotal $0.95 ');
   assert.equal(elements['#chain'].textContent,'new Soy(new Milk(new HouseBlend()))');
   assert.equal(doc.activeElement.attrs['aria-label'],'Remove Soy at position 2');
   remove(1);

@@ -71,3 +71,7 @@ Mobile-browser regression (also run in CI): install Playwright with python -m pi
 A browser quote supports 1–50 identical decorated cups, with individual beverage price and integer-cent group total. Invalid quantities suppress the total and recover when corrected. Quantity is a browser-only convenience around the original Java one-beverage model, not a payment workflow.
 
 The browser demo also allows removing any individual decorator without rebuilding the order. The remaining decoration chain and group quote update immediately; keyboard focus moves to the nearest remaining remove button, or back to the add-ons when the list becomes empty. AI-assisted improvement, December 2026.
+
+### Price trace (January 2027)
+
+The live demo now shows the base cost and each decorator's running per-cup subtotal, including repeated add-ons. Removing a decorator or changing the base recalculates every later subtotal; changing the quantity only multiplies the final per-cup price. This makes the Java wrapping pattern easier to inspect without treating the browser demo as a checkout. AI-assisted improvement.

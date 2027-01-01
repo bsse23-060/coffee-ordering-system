@@ -1,4 +1,4 @@
-import {order,quote,dollars,additions,MAX_TOPPINGS} from "./order.mjs";
+import {order,quote,dollars,MAX_TOPPINGS} from "./order.mjs";
 const base=document.querySelector("#base"), quantity=document.querySelector("#quantity"), toppings=[];
 const $=selector=>document.querySelector(selector);
 const choices=[...document.querySelectorAll("#choices button")];
@@ -8,8 +8,9 @@ function render(){
   try{const result=quote(base.value,toppings,quantity.valueAsNumber);$("#total").value=dollars(result.totalCents);$("#quantityError").textContent='';quantity.removeAttribute('aria-invalid');}
   catch(error){$("#total").value='—';$("#quantityError").textContent=error.message;quantity.setAttribute('aria-invalid','true');}
   $("#description").textContent=state.description;
+  $("#baseCost").textContent=base.value+" starts at "+dollars(state.baseCents)+" per cup";
   $("#chain").textContent=state.chain;
-  $("#items").replaceChildren(...toppings.map((t,i)=>{const li=document.createElement("li");li.textContent=t+" "+dollars(additions[t])+" ";const button=document.createElement("button");button.type="button";button.dataset.remove=String(i);button.textContent="Remove";button.setAttribute("aria-label","Remove "+t+" at position "+(i+1));li.append(button);return li;}));
+  $("#items").replaceChildren(...state.steps.map(({name:t,addedCents,subtotalCents},i)=>{const li=document.createElement("li");li.textContent=t+" +"+dollars(addedCents)+" · subtotal "+dollars(subtotalCents)+" ";const button=document.createElement("button");button.type="button";button.dataset.remove=String(i);button.textContent="Remove";button.setAttribute("aria-label","Remove "+t+" at position "+(i+1));li.append(button);return li;}));
   const atLimit=toppings.length>=MAX_TOPPINGS;
   $("#count").textContent=atLimit?"100 of 100 add-ons. Undo or clear to add another.":toppings.length+" of "+MAX_TOPPINGS+" add-ons";
   const restoreFocus=atLimit&&choices.includes(document.activeElement);

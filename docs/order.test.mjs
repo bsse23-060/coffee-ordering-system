@@ -17,3 +17,20 @@ test('identical-cup quote uses integer cents and validates quantity and base typ
  for(const bad of [0,-1,51,2.5,'3',NaN,Infinity])assert.throws(()=>quote('Espresso',[],bad),TypeError);
  assert.throws(()=>quote(['Espresso'],[],1),TypeError);
 });
+
+test('price trace preserves wrapping order, repeated toppings and running cents',()=>{
+ const cup=order('DarkRoast',['Mocha','Milk','Mocha','Whip']);
+ assert.equal(cup.baseCents,125);
+ assert.deepEqual(cup.steps,[
+  {name:'Mocha',addedCents:50,subtotalCents:175},
+  {name:'Milk',addedCents:20,subtotalCents:195},
+  {name:'Mocha',addedCents:50,subtotalCents:245},
+  {name:'Whip',addedCents:20,subtotalCents:265}
+ ]);
+ assert.equal(cup.cents,265);
+ assert.deepEqual(order('HouseBlend',[]).steps,[]);
+ const limit=quote('Espresso',Array(MAX_TOPPINGS).fill('Mocha'),MAX_QUANTITY);
+ assert.equal(limit.steps.length,MAX_TOPPINGS);
+ assert.equal(limit.steps.at(-1).subtotalCents,limit.cents);
+ assert.equal(limit.totalCents,261250);
+});
